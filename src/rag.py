@@ -3,8 +3,12 @@ from pathlib import Path
 from dotenv import load_dotenv
 from google import genai
 
-from embedding import model
-from vector_store import search_embeddings
+if __package__:
+    from .embedding import model
+    from .vector_store import search_embeddings
+else:
+    from embedding import model
+    from vector_store import search_embeddings
 
 project_dir = Path(__file__).resolve().parent.parent
 load_dotenv(project_dir / ".env", override=True)

@@ -5,7 +5,7 @@ import uuid
 
 from src.pdf_processor import process_pdf
 from src.embedding import generate_embeddings
-from src.rag import answer_question
+from src.rag import answer_question, summarize_document
 
 
 # Page Configuration
@@ -38,6 +38,7 @@ if "pdf_client" not in st.session_state:
 # Sidebar
 
 with st.sidebar:
+
 
     st.title("📚 SmartDoc AI")
 
@@ -161,6 +162,29 @@ with st.sidebar:
         )
 
         st.divider()
+
+        if st.button(
+            "📝 Summarise Document",
+            use_container_width=True
+        ):
+            try:
+                with st.spinner("Summarising your document..."):
+                    summary = summarize_document(
+                        st.session_state.chunks
+                    )
+
+                st.session_state.messages.append({
+                    "role": "user",
+                    "content": "Summarise this document."
+                })
+
+                st.session_state.messages.append({
+                    "role": "assistant",
+                    "content": summary
+                })
+
+            except Exception as e:
+                st.error(f"Summarisation error: {e}")
 
         if st.button(
             "🗑️ Clear Chat",

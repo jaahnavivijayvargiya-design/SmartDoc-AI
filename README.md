@@ -91,7 +91,19 @@ Never commit your API key to GitHub.
 ```bash
 streamlit run app.py
 ```
+## Application Screenshots
 
+### Home Interface
+
+![Home Interface](screenshots/homepage.png)
+
+### PDF Processing
+
+![PDF Processing](screenshots/pdf-processing.png)
+
+### RAG-Based Question Answering
+
+![RAG Response](screenshots/rag-response.png)
 ## Use Cases
 
 - Academic research
